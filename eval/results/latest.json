@@ -1,0 +1,422 @@
+{
+  "run_at": "2026-11-04T18:51:09+00:00",
+  "questions": 500,
+  "retrieval": {
+    "questions": 466,
+    "overall": {
+      "hit@1": 0.6545,
+      "hit@5": 0.8305,
+      "hit@10": 0.8863,
+      "recall@10": 0.8255,
+      "mrr": 0.7381
+    },
+    "by_type": {
+      "basic": {
+        "hit@1": 0.7572,
+        "hit@5": 0.9306,
+        "hit@10": 0.9595,
+        "recall@10": 0.9595,
+        "mrr": 0.8387
+      },
+      "completeness": {
+        "hit@1": 0.6,
+        "hit@5": 0.9,
+        "hit@10": 0.9,
+        "recall@10": 0.4719,
+        "mrr": 0.7136
+      },
+      "conflicting_info": {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 0.925,
+        "mrr": 1.0
+      },
+      "constrained": {
+        "hit@1": 0.7333,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 0.9167,
+        "mrr": 0.8511
+      },
+      "intra_document_reasoning": {
+        "hit@1": 0.9211,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.9561
+      },
+      "miscellaneous": {
+        "hit@1": 0.95,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.9625
+      },
+      "project_related": {
+        "hit@1": 0.775,
+        "hit@5": 0.95,
+        "hit@10": 0.975,
+        "recall@10": 0.5813,
+        "mrr": 0.8593
+      },
+      "semantic": {
+        "hit@1": 0.28,
+        "hit@5": 0.496,
+        "hit@10": 0.656,
+        "recall@10": 0.656,
+        "mrr": 0.3929
+      }
+    },
+    "before_rerank": {
+      "hit@1": 0.6245,
+      "hit@5": 0.8197,
+      "hit@10": 0.8755,
+      "recall@10": 0.8185,
+      "mrr": 0.7081
+    }
+  },
+  "permissions": {
+    "total_leaks": 0,
+    "matrix": [
+      {
+        "user": "engineer",
+        "questions": 500,
+        "leaks": 0,
+        "answered": 416,
+        "refused": 84,
+        "matches_expected": 400
+      },
+      {
+        "user": "support",
+        "questions": 500,
+        "leaks": 0,
+        "answered": 417,
+        "refused": 83,
+        "matches_expected": 396
+      },
+      {
+        "user": "ae",
+        "questions": 500,
+        "leaks": 0,
+        "answered": 424,
+        "refused": 76,
+        "matches_expected": 405
+      },
+      {
+        "user": "vp",
+        "questions": 500,
+        "leaks": 0,
+        "answered": 460,
+        "refused": 40,
+        "matches_expected": 430
+      },
+      {
+        "user": "contractor",
+        "questions": 500,
+        "leaks": 0,
+        "answered": 319,
+        "refused": 181,
+        "matches_expected": 344
+      }
+    ],
+    "notes": "retrieval + no-answer gate only (no LLM): 'answered' = passed the gate. With the LLM, more of the 'should refuse' cases end as refusals (not_found)."
+  },
+  "answers": {
+    "sample": 30,
+    "llm_choice": "llama",
+    "models_used": {
+      "llama3.1:8b": 26
+    },
+    "judge": "llama3.1:8b",
+    "fact_coverage": 0.3996,
+    "valid_citations": 1.0,
+    "refusal_on_not_found": 1.0,
+    "by_type": {
+      "basic": {
+        "questions": 5,
+        "refused": 0.2,
+        "fact_coverage": 0.4533
+      },
+      "completeness": {
+        "questions": 3,
+        "refused": 0.0,
+        "fact_coverage": 0.2444
+      },
+      "conflicting_info": {
+        "questions": 3,
+        "refused": 0.0,
+        "fact_coverage": 0.6
+      },
+      "constrained": {
+        "questions": 3,
+        "refused": 0.0,
+        "fact_coverage": 0.5865
+      },
+      "info_not_found": {
+        "questions": 3,
+        "refused": 1.0,
+        "refusal": 1.0
+      },
+      "intra_document_reasoning": {
+        "questions": 3,
+        "refused": 0.0,
+        "fact_coverage": 0.6667
+      },
+      "miscellaneous": {
+        "questions": 3,
+        "refused": 0.3333,
+        "fact_coverage": 0.6667
+      },
+      "project_related": {
+        "questions": 3,
+        "refused": 0.0,
+        "fact_coverage": 0.0769
+      },
+      "semantic": {
+        "questions": 4,
+        "refused": 0.5,
+        "fact_coverage": 0.0
+      }
+    },
+    "notes": "fact_coverage: answered AND refused answerable questions count (a refusal scores 0). valid_citations: share of the model's raw citations (ids + [n] markers) that pointed into the context, before check_citations dropped the rest (what the user sees is always 100% valid)."
+  },
+  "latency_ms": {
+    "p50": {
+      "filter": 0,
+      "dense": 772,
+      "sparse": 282,
+      "rrf": 0,
+      "rerank": 783,
+      "gate": 0,
+      "llm": 2466,
+      "checks": 0,
+      "total": 4134
+    },
+    "p95": {
+      "filter": 0,
+      "dense": 1726,
+      "sparse": 306,
+      "rrf": 0,
+      "rerank": 1024,
+      "gate": 0,
+      "llm": 9492,
+      "checks": 0,
+      "total": 10497
+    }
+  },
+  "no_answer_threshold": -1.5,
+  "threshold_choice": {
+    "method": "threshold (-8..+4, step 0.5) whose gate outcome matches golden expected on the most of all 500 x 5 (question, user) pairs; lowest on a tie. info_not_found best scores overlap answerable ones (near-miss questions), so the gate cannot refuse them without refusing real questions: the LLM's not_found does that (see answers.refusal_on_not_found).",
+    "answerable_best_score": {
+      "n": 466,
+      "min": -5.8,
+      "p10": -1.31,
+      "p25": 1.12,
+      "median": 3.33,
+      "p75": 4.82,
+      "p90": 6.3,
+      "max": 8.42
+    },
+    "info_not_found_best_score": {
+      "n": 20,
+      "min": -0.22,
+      "p10": 0.24,
+      "p25": 1.03,
+      "median": 2.57,
+      "p75": 3.48,
+      "p90": 5.24,
+      "max": 5.47
+    },
+    "suggested": {
+      "threshold": -1.5,
+      "matches_expected": 1975,
+      "pairs": 2500,
+      "vp_answerable_kept": 0.9185,
+      "vp_not_found_refused": 0.0
+    },
+    "candidates": [
+      {
+        "threshold": -8.0,
+        "matches_expected": 1823,
+        "pairs": 2500,
+        "vp_answerable_kept": 1.0,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -7.5,
+        "matches_expected": 1833,
+        "pairs": 2500,
+        "vp_answerable_kept": 1.0,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -7.0,
+        "matches_expected": 1851,
+        "pairs": 2500,
+        "vp_answerable_kept": 1.0,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -6.5,
+        "matches_expected": 1866,
+        "pairs": 2500,
+        "vp_answerable_kept": 1.0,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -6.0,
+        "matches_expected": 1880,
+        "pairs": 2500,
+        "vp_answerable_kept": 1.0,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -5.5,
+        "matches_expected": 1877,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9936,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -5.0,
+        "matches_expected": 1891,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9936,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -4.5,
+        "matches_expected": 1894,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.985,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -4.0,
+        "matches_expected": 1905,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9785,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -3.5,
+        "matches_expected": 1921,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9678,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -3.0,
+        "matches_expected": 1948,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9657,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -2.5,
+        "matches_expected": 1947,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9528,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -2.0,
+        "matches_expected": 1962,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9356,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -1.5,
+        "matches_expected": 1975,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.9185,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -1.0,
+        "matches_expected": 1961,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.8798,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": -0.5,
+        "matches_expected": 1974,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.8648,
+        "vp_not_found_refused": 0.0
+      },
+      {
+        "threshold": 0.0,
+        "matches_expected": 1959,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.8348,
+        "vp_not_found_refused": 0.05
+      },
+      {
+        "threshold": 0.5,
+        "matches_expected": 1923,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.7918,
+        "vp_not_found_refused": 0.15
+      },
+      {
+        "threshold": 1.0,
+        "matches_expected": 1892,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.7575,
+        "vp_not_found_refused": 0.25
+      },
+      {
+        "threshold": 1.5,
+        "matches_expected": 1870,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.721,
+        "vp_not_found_refused": 0.3
+      },
+      {
+        "threshold": 2.0,
+        "matches_expected": 1819,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.6824,
+        "vp_not_found_refused": 0.45
+      },
+      {
+        "threshold": 2.5,
+        "matches_expected": 1758,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.6373,
+        "vp_not_found_refused": 0.5
+      },
+      {
+        "threshold": 3.0,
+        "matches_expected": 1656,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.5558,
+        "vp_not_found_refused": 0.65
+      },
+      {
+        "threshold": 3.5,
+        "matches_expected": 1529,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.4678,
+        "vp_not_found_refused": 0.75
+      },
+      {
+        "threshold": 4.0,
+        "matches_expected": 1379,
+        "pairs": 2500,
+        "vp_answerable_kept": 0.3712,
+        "vp_not_found_refused": 0.85
+      }
+    ],
+    "in_config": {
+      "threshold": -1.5,
+      "vp_answerable_kept": 0.9185,
+      "vp_not_found_refused": 0.0
+    }
+  },
+  "runtime_s": 860
+}

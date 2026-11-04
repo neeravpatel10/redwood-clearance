@@ -1,0 +1,44 @@
+/* Global styles: Tailwind 4 plus the Redwood colour tokens (light by default, dark via prefers-color-scheme). */
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f6f4;
+  --fg: #1c1917;
+  --card: #ffffff;
+  --line: #e7e5e4;
+  --muted: #6b6560;
+  /* redwood accent: fills (buttons) always use --accent; text uses --accent-text so it stays readable in dark mode */
+  --accent: #b4432f;
+  --accent-text: #b4432f;
+  --accent-soft: #f7e8e4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121110;
+    --fg: #ece9e6;
+    --card: #1c1a19;
+    --line: #34302d;
+    --muted: #a8a29e;
+    --accent-text: #e5826c;
+    --accent-soft: #3a211b;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}

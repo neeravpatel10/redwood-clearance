@@ -1,0 +1,83 @@
+[
+  {
+    "key": "engineer",
+    "username": "irene.choi",
+    "display_name": "Irene Choi",
+    "title": "Infrastructure Engineering Lead",
+    "role": "engineer",
+    "departments": [
+      "engineering"
+    ],
+    "clearance": "confidential",
+    "accounts": [],
+    "is_admin": false,
+    "password_hash": "pbkdf2_sha256$600000$966c81917dc489e3be84b5d562c38bcd$783016c22ef03f5fd96a17dcbcbd4af7af2f235cadc95d11e9a976130cf64c39"
+  },
+  {
+    "key": "support",
+    "username": "sergio.alvarez",
+    "display_name": "Sergio Alvarez",
+    "title": "Senior Support Engineer",
+    "role": "support",
+    "departments": [
+      "support",
+      "customer_success"
+    ],
+    "clearance": "confidential",
+    "accounts": [],
+    "is_admin": false,
+    "password_hash": "pbkdf2_sha256$600000$9f2af23194277dec32fb5aae2f54287d$96bfd154f3bea3ba7ead2c96399f259e409e24b43750936d0726c0a098921a47"
+  },
+  {
+    "key": "ae",
+    "username": "ben.carter",
+    "display_name": "Ben Carter",
+    "title": "Senior Account Executive",
+    "role": "account_executive",
+    "departments": [
+      "sales",
+      "customer_success"
+    ],
+    "clearance": "confidential",
+    "accounts": [
+      "Satellite Grove",
+      "Acme Health",
+      "NorthPoint Signalworks",
+      "Velora AI Solutions",
+      "Silver Birch ScribeCo"
+    ],
+    "is_admin": false,
+    "password_hash": "pbkdf2_sha256$600000$ba66d507f4de00345db41ebe20da3eff$efaad54e851aa5ecf7af4c8d26285780559267792584e747a530fc7faefde96e"
+  },
+  {
+    "key": "vp",
+    "username": "kimberly.park",
+    "display_name": "Kimberly Park",
+    "title": "Head of Sales, Enterprise",
+    "role": "sales_vp",
+    "departments": [
+      "sales",
+      "customer_success",
+      "leadership",
+      "finance"
+    ],
+    "clearance": "restricted",
+    "accounts": "*",
+    "is_admin": true,
+    "password_hash": "pbkdf2_sha256$600000$2e9602c4d244e3a24424d34978d3bc69$bb828b27f4dc6e3c9f539d72fea24eea1f4d4bc3a31649c8a75997e74a40537e"
+  },
+  {
+    "key": "contractor",
+    "username": "evan.brooks",
+    "display_name": "Evan Brooks",
+    "title": "Contractor, Search relevancy (engineering)",
+    "role": "contractor",
+    "departments": [
+      "engineering"
+    ],
+    "clearance": "internal",
+    "accounts": [],
+    "is_admin": false,
+    "password_hash": "pbkdf2_sha256$600000$f3841214dfa077e506562847c8cff183$1a75d38705b8c79e82cd34a8c04279d23dedadd9331d3f34cfb2825e20f0b368"
+  }
+]

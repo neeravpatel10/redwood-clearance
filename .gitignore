@@ -1,0 +1,20 @@
+# secrets
+.env
+# the 1.4 GB dataset and everything built from it (pipeline/00_download.py fetches it)
+data/raw/
+data/slice/
+data/processed/
+# environments and builds
+.venv/
+__pycache__/
+node_modules/
+.next/
+# run output
+backend/traces/
+# admin state (account reassignments)
+backend/state/
+# internal build notes (kept locally, not published)
+PLAN.md
+CLAUDE.md
+STATUS.md
+.claude/
